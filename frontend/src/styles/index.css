@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-gray-950 text-gray-100;
+    margin: 0;
+  }
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .glass {
+    @apply bg-gray-900/60 backdrop-blur-sm border border-gray-700/50 rounded-xl;
+  }
+  .glass-dark {
+    @apply bg-gray-950/80 backdrop-blur-md border border-gray-700/40 rounded-xl;
+  }
+
+  /* Pill badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Accent button */
+  .btn-accent {
+    @apply bg-accent-500 hover:bg-accent-600 active:bg-accent-700 text-white font-medium
+           px-4 py-2 rounded-lg transition-colors duration-150 focus:outline-none
+           focus:ring-2 focus:ring-accent-400 focus:ring-offset-2 focus:ring-offset-gray-900;
+  }
+  .btn-ghost {
+    @apply text-gray-400 hover:text-gray-100 hover:bg-gray-800 px-3 py-2 rounded-lg
+           transition-colors duration-150 focus:outline-none;
+  }
+
+  /* Form input */
+  .field {
+    @apply w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm
+           text-gray-100 placeholder-gray-500 focus:outline-none focus:border-accent-500
+           focus:ring-1 focus:ring-accent-500 transition-colors duration-150;
+  }
+
+  /* Status left-border stripes */
+  .row-overdue   { @apply border-l-2 border-red-500; }
+  .row-warning   { @apply border-l-2 border-amber-400; }
+  .row-on-track  { @apply border-l-2 border-emerald-500; }
+  .row-done      { @apply border-l-2 border-gray-600; }
+}
+
+/* Framer-motion layer — keep z-indices consistent */
+.drawer-overlay { @apply fixed inset-0 bg-black/50 z-40; }
+.drawer-panel   { @apply fixed top-0 right-0 h-full z-50; }
+
+/* Mono font for IDs and code-like values */
+.font-id { font-family: 'JetBrains Mono', ui-monospace, monospace; }
